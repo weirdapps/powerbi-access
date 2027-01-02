@@ -39,6 +39,11 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+    ignore:
+      # TypeScript 7 majors wait for typescript-eslint: 8.x does not accept typescript 7 as a peer, so npm ci dies with ERESOLVE before a test runs
+      # (#19, 2026-12). Drop this once typescript-eslint accepts typescript 7.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
     directory: '/'
